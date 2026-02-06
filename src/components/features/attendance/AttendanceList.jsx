@@ -1,11 +1,43 @@
+import { useState, useMemo } from 'react';
 import { User, Building, Calendar as CalendarIcon } from 'lucide-react';
 import Table, { TableHeader, TableBody, TableRow, TableHead, TableCell } from '../../ui/Table';
 import { StatusBadge } from '../../ui/Badge';
 import EmptyState from '../../ui/EmptyState';
 import Loader from '../../ui/Loader';
+import Pagination from '../../ui/Pagination';
 import { formatDate } from '../../../utils/helpers';
 
+const ITEMS_PER_PAGE = 20;
+
 const AttendanceList = ({ attendance, loading }) => {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // Sort attendance by most recent first (by date and created_at)
+  const sortedAttendance = useMemo(() => {
+    if (!attendance || !Array.isArray(attendance)) return [];
+    
+    return [...attendance].sort((a, b) => {
+      // First sort by date (most recent first)
+      const dateCompare = new Date(b.date) - new Date(a.date);
+      if (dateCompare !== 0) return dateCompare;
+      
+      // If dates are same, sort by created_at (most recent first)
+      return new Date(b.created_at) - new Date(a.created_at);
+    });
+  }, [attendance]);
+
+  // Paginate attendance records
+  const paginatedAttendance = useMemo(() => {
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = startIndex + ITEMS_PER_PAGE;
+    return sortedAttendance.slice(startIndex, endIndex);
+  }, [sortedAttendance, currentPage]);
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   if (loading) {
     return <Loader text="Loading attendance records..." />;
   }
@@ -21,10 +53,10 @@ const AttendanceList = ({ attendance, loading }) => {
   }
 
   return (
-    <>
+    <div className="space-y-4">
       {/* Mobile View - Cards */}
       <div className="md:hidden space-y-3">
-        {attendance.map((record) => (
+        {paginatedAttendance.map((record) => (
           <div
             key={record.id}
             className="bg-white rounded-lg shadow-sm border border-gray-100 p-4"
@@ -67,7 +99,7 @@ const AttendanceList = ({ attendance, loading }) => {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {attendance.map((record) => (
+            {paginatedAttendance.map((record) => (
               <TableRow key={record.id}>
                 <TableCell className="font-medium text-gray-900">
                   <div className="flex items-center gap-2">
@@ -96,7 +128,15 @@ const AttendanceList = ({ attendance, loading }) => {
           </TableBody>
         </Table>
       </div>
-    </>
+
+      {/* Pagination */}
+      <Pagination
+        currentPage={currentPage}
+        totalItems={sortedAttendance.length}
+        itemsPerPage={ITEMS_PER_PAGE}
+        onPageChange={handlePageChange}
+      />
+    </div>
   );
 };
 

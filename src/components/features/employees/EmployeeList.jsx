@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Trash2, Mail, Building, User } from 'lucide-react';
 import { useApp } from '../../../context/AppContext';
 import Table, { TableHeader, TableBody, TableRow, TableHead, TableCell } from '../../ui/Table';
@@ -6,13 +6,29 @@ import Button from '../../ui/Button';
 import ConfirmDialog from '../../ui/ConfirmDialog';
 import EmptyState from '../../ui/EmptyState';
 import Loader from '../../ui/Loader';
+import Pagination from '../../ui/Pagination';
 import EmployeeCard from './EmployeeCard';
 import { formatDateTime } from '../../../utils/helpers';
+
+const ITEMS_PER_PAGE = 20;
 
 const EmployeeList = ({ employees, loading, onAddEmployee }) => {
   const { deleteEmployee } = useApp();
   const [deleteModal, setDeleteModal] = useState({ open: false, employee: null });
   const [deleting, setDeleting] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // Paginate employees
+  const paginatedEmployees = useMemo(() => {
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = startIndex + ITEMS_PER_PAGE;
+    return employees.slice(startIndex, endIndex);
+  }, [employees, currentPage]);
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleDeleteClick = (employee) => {
     setDeleteModal({ open: true, employee });
@@ -58,10 +74,10 @@ const EmployeeList = ({ employees, loading, onAddEmployee }) => {
   }
 
   return (
-    <>
+    <div className="space-y-4">
       {/* Mobile View - Cards */}
       <div className="md:hidden space-y-4">
-        {employees.map((employee) => (
+        {paginatedEmployees.map((employee) => (
           <EmployeeCard
             key={employee.id}
             employee={employee}
@@ -84,7 +100,7 @@ const EmployeeList = ({ employees, loading, onAddEmployee }) => {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {employees.map((employee) => (
+            {paginatedEmployees.map((employee) => (
               <TableRow key={employee.id}>
                 <TableCell className="font-medium text-gray-900">
                   {employee.employee_id}
@@ -130,6 +146,14 @@ const EmployeeList = ({ employees, loading, onAddEmployee }) => {
         </Table>
       </div>
 
+      {/* Pagination */}
+      <Pagination
+        currentPage={currentPage}
+        totalItems={employees.length}
+        itemsPerPage={ITEMS_PER_PAGE}
+        onPageChange={handlePageChange}
+      />
+
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog
         isOpen={deleteModal.open}
@@ -140,7 +164,7 @@ const EmployeeList = ({ employees, loading, onAddEmployee }) => {
         confirmText="Delete"
         loading={deleting}
       />
-    </>
+    </div>
   );
 };
 

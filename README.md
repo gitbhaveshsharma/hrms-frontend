@@ -2,6 +2,18 @@
 
 A modern, responsive React frontend for HRMS Lite API - a lightweight Human Resource Management System.
 
+## 🔗 Live Links
+
+| Resource                | Link                                                                                                                 |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Frontend Live**       | [https://hrms-frontend-vert-xi.vercel.app/](https://hrms-frontend-vert-xi.vercel.app/)                               |
+| **Backend Live**        | [https://hrms-backend-production-9132.up.railway.app/](https://hrms-backend-production-9132.up.railway.app/)         |
+| **Frontend Repository** | [https://github.com/gitbhaveshsharma/hrms-frontend.git](https://github.com/gitbhaveshsharma/hrms-frontend.git)       |
+| **Backend Repository**  | [https://github.com/gitbhaveshsharma/hrms-backend.git](https://github.com/gitbhaveshsharma/hrms-backend.git)         |
+| **API Documentation**   | [https://hrms-backend-production-9132.up.railway.app/docs](https://hrms-backend-production-9132.up.railway.app/docs) |
+
+## 📱 Badges
+
 ![HRMS Lite](https://img.shields.io/badge/HRMS-Lite-blue)
 ![React](https://img.shields.io/badge/React-18+-61DAFB?logo=react)
 ![Vite](https://img.shields.io/badge/Vite-5+-646CFF?logo=vite)
@@ -10,8 +22,9 @@ A modern, responsive React frontend for HRMS Lite API - a lightweight Human Reso
 ## 🚀 Features
 
 - **Dashboard** - Overview with statistics and recent activity
-- **Employee Management** - Add, view, search, and delete employees
-- **Attendance Tracking** - Mark daily attendance with date filtering
+- **Employee Management** - Add, view, search, and delete employees with pagination
+- **Attendance Tracking** - Mark daily attendance with date filtering and pagination
+- **Pagination** - 20 items per page for better performance
 - **Responsive Design** - Works on desktop, tablet, and mobile
 - **Real-time Notifications** - Toast notifications for all operations
 - **Form Validation** - Client-side validation matching backend requirements
@@ -52,6 +65,7 @@ hrms-frontend/
 │   │   │   ├── Select.jsx      # Dropdown select
 │   │   │   ├── Loader.jsx      # Loading spinner
 │   │   │   ├── Badge.jsx       # Status badges
+│   │   │   ├── Pagination.jsx  # Pagination component
 │   │   │   ├── EmptyState.jsx  # Empty state display
 │   │   │   ├── ErrorMessage.jsx # Error display
 │   │   │   └── ConfirmDialog.jsx # Confirmation modal
@@ -244,7 +258,8 @@ The frontend expects responses in this format:
 ## 🔮 Future Enhancements
 
 - [ ] User authentication
-- [ ] Pagination for lists
+- [x] Pagination for lists (20 items per page)
+- [x] Sort attendance by most recent
 - [ ] Employee edit functionality
 - [ ] Attendance reports/exports
 - [ ] Dark mode support
@@ -265,10 +280,14 @@ This project is licensed under the MIT License.
 
 ## 👤 Author
 
-HRMS Lite Team
+**Bhavesh Sharma**
 
-## 🔗 Related Links
+- GitHub: [@gitbhaveshsharma](https://github.com/gitbhaveshsharma)
 
-- [Backend Repository](https://github.com/your-repo/hrms-backend)
-- [API Documentation](https://hrms-backend-production-9132.up.railway.app/docs)
-- [Production API](https://hrms-backend-production-9132.up.railway.app)
+## 🔗 Quick Links
+
+- **Live Application**: [https://hrms-frontend-vert-xi.vercel.app/](https://hrms-frontend-vert-xi.vercel.app/)
+- **Backend API**: [https://hrms-backend-production-9132.up.railway.app/](https://hrms-backend-production-9132.up.railway.app/)
+- **API Documentation**: [https://hrms-backend-production-9132.up.railway.app/docs](https://hrms-backend-production-9132.up.railway.app/docs)
+- **Frontend Repository**: [https://github.com/gitbhaveshsharma/hrms-frontend](https://github.com/gitbhaveshsharma/hrms-frontend)
+- **Backend Repository**: [https://github.com/gitbhaveshsharma/hrms-backend](https://github.com/gitbhaveshsharma/hrms-backend)
